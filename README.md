@@ -17,7 +17,7 @@ This project helps NYC 311 operations managers explore differences in recorded s
 | [workbook/NYC311_Tableau_Dashboard.twbx](workbook/NYC311_Tableau_Dashboard.twbx) | Packaged interactive Tableau workbook |
 | [data/NYC311_Tableau_Ready.csv](data/NYC311_Tableau_Ready.csv) | **The one exact CSV connected to Tableau**, also packaged inside the workbook |
 | [report/PROJECT_REPORT_PUBLIC.md](report/PROJECT_REPORT_PUBLIC.md) | Public academic analysis without student IDs or emails |
-| [presentation/NYC311_Final_Presentation.pptx](presentation/NYC311_Final_Presentation.pptx) | Final PowerPoint presentation |
+| [presentation/SLIDES_OVERVIEW.md](presentation/SLIDES_OVERVIEW.md) | Slide summaries; PowerPoint is currently provided separately in the LMS package |
 | [code/verify_data.py](code/verify_data.py) | Verifies published counts and checks workbook-embedded CSV |
 
 The original two source-summary CSV files were intermediate inputs and are not required to open the workbook. The CSV in `data/` is the **complete analytical dataset used by the submitted dashboard**, not raw case-level data.
@@ -26,7 +26,7 @@ The original two source-summary CSV files were intermediate inputs and are not r
 1. Download the `.twbx` file and open it in Tableau Desktop or Tableau Reader.
 2. Open **NYC 311 — Service Operations**, view the four charts, and select a borough in the workload chart to apply the configured filter.
 3. Run `python code/verify_data.py` from the repository root. It uses only Python's standard library.
-4. Open the PowerPoint for a short explanation of each view and the practical findings.
+4. Read the slide summary in `presentation/SLIDES_OVERVIEW.md`, or open the final PowerPoint included separately in the LMS package. The `.pptx` has not yet been added to GitHub.
 
 *GitHub stores the workbook; it does not run the interactive Tableau dashboard directly in a browser.*
 
