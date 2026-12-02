@@ -1,0 +1,46 @@
+name: Import original NYC 311 historical CSV
+on:
+  push:
+    paths:
+      - .github/workflows/import-original-nyc311.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-historical-raw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download the original historical raw export
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p data/raw
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 180 \
+            'https://raw.githubusercontent.com/madelineswallows/NYC-311-Data-Cleaning/main/data/raw/311_Service_Requests_from_2010_to_Present_20250828.csv' \
+            --output data/raw/311_Service_Requests_from_2010_to_Present_20250828.csv
+          python - <<'PY'
+          from pathlib import Path
+          import csv
+          fp = Path('data/raw/311_Service_Requests_from_2010_to_Present_20250828.csv')
+          with fp.open(encoding='utf-8-sig', newline='') as f:
+              r = csv.reader(f)
+              headers = next(r)
+              count = sum(1 for _ in r)
+          print('Bytes:', fp.stat().st_size, 'Columns:', len(headers), 'Records:', count)
+          assert fp.stat().st_size == 31858400, 'Unexpected raw-file size: check source integrity'
+          assert count > 50000, 'Unexpected record count'
+          assert 'Unique Key' in headers and 'Borough' in headers
+          PY
+      - name: Commit imported original data
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/311_Service_Requests_from_2010_to_Present_20250828.csv
+          if ! git diff --cached --quiet; then
+            git commit -m "Add original 2025 NYC 311 raw CSV export from documented source"
+            git push
+          fi
