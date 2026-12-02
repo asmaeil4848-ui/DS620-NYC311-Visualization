@@ -22,7 +22,7 @@ The analysis is based on a **secondary historical export and cleaned summaries p
 
 The date `20250828` is part of the export filename; **it is not the observation start or end date**. This is an archived sample, not a live dashboard.
 
-We provide a download link instead of duplicating a large third-party raw CSV. This gives graders access to the exact published source with its original attribution.
+The exact original publisher's raw CSV is now included locally in **`data/raw/311_Service_Requests_from_2010_to_Present_20250828.csv`** and remains available from the upstream download link. Its Git object SHA and byte size match the upstream published file.
 
 ## What is uploaded in this project?
 
@@ -32,7 +32,7 @@ We provide a download link instead of duplicating a large third-party raw CSV. T
 | `data/source/borough_summary_source.csv` | **5** | Original published borough-level counts, open counts, and median duration |
 | `data/source/agg_by_type_borough_full.csv` | **571** | Complete published complaint-by-borough source aggregate |
 | `data/source/category_borough_selected_source.csv` | **25** | Five selected complaint types × five boroughs |
-| Historical raw CSV linked above | Approximately 58k individual service requests | Upstream raw records; **not** bundled inside the Tableau workbook |
+| `data/raw/311_Service_Requests_from_2010_to_Present_20250828.csv` | Approximately 58k individual service requests | **Original historical raw export, included for source documentation; NOT the connected Tableau dashboard CSV** |
 
 The five selected complaint categories represent **27,069** requests; `All other complaints` is a calculated remainder of **31,133**, making the dashboard's **58,202** historical requests. There are 11,634 records marked open in the original borough summary.
 
