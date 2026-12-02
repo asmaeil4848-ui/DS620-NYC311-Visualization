@@ -16,13 +16,14 @@ This project helps NYC 311 operations managers explore differences in recorded s
 |---|---|
 | [workbook/NYC311_Tableau_Dashboard.twbx](workbook/NYC311_Tableau_Dashboard.twbx) | Packaged interactive Tableau workbook |
 | [data/NYC311_Tableau_Ready.csv](data/NYC311_Tableau_Ready.csv) | **The one exact CSV connected to Tableau**, also packaged inside the workbook |
+| [data/raw/311_Service_Requests_from_2010_to_Present_20250828.csv](data/raw/311_Service_Requests_from_2010_to_Present_20250828.csv) | **Original full historical raw export**, 31.9 MB, identical to the publisher's original file |
 | [data/ORIGINAL_DATA_SOURCE.md](data/ORIGINAL_DATA_SOURCE.md) | Official raw dataset download and precise data lineage |
 | [data/source/](data/source/) | Original published borough + full category aggregates and selected 25-row subset |
 | [report/PROJECT_REPORT_PUBLIC.md](report/PROJECT_REPORT_PUBLIC.md) | Public academic analysis without student IDs or emails |
 | [presentation/SLIDES_OVERVIEW.md](presentation/SLIDES_OVERVIEW.md) | Slide summaries; PowerPoint is currently provided separately in the LMS package |
 | [code/verify_data.py](code/verify_data.py) | **Optional QA code**: verifies counts and checks workbook-embedded CSV; does not build the dashboard |
 
-Original source-summary CSVs are preserved under `data/source/` for transparency. They are **not required** to open the packaged workbook. The 31.9 MB historical raw CSV is linked in `data/ORIGINAL_DATA_SOURCE.md` with the original publisher's attribution. The CSV in `data/` is the **complete analytical dataset used by the submitted dashboard**, not raw case-level data.
+Original source-summary CSVs are preserved under `data/source/` for transparency. They are **not required** to open the packaged workbook. The 31.9 MB original historical raw CSV is now also included in `data/raw/` and retains the original publisher's attribution in `data/ORIGINAL_DATA_SOURCE.md`. The CSV in `data/` is the **complete analytical dataset used by the submitted dashboard**, not raw case-level data.
 
 ## How to reproduce and view
 1. Download the `.twbx` file and open it in Tableau Desktop or Tableau Reader.
