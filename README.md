@@ -2,7 +2,7 @@
 
 **DS620 Data Visualization — Final Project**
 
-**Authors:** Ismail Alanazi and Hamad AlRashoud  
+**Portfolio author:** Ismail Alanazi (co-developed as a collaborative academic project)  
 **Dashboard platform:** Tableau  
 **Project repository:** https://github.com/asmaeil4848-ui/DS620-NYC311-Visualization
 
